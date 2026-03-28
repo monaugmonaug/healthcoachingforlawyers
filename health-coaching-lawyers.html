@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health Coaching for Lawyers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a18;
+    --cream: #f5f0e8;
+    --sage: #6b7c5e;
+    --warm: #c8a96e;
+    --blush: #e8d5c4;
+    --deep: #2c3a2a;
+    --muted: #8a8a7a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--deep);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    top: 0; right: -1px; bottom: 0;
+    width: 60px;
+    background: var(--cream);
+    clip-path: polygon(100% 0, 100% 100%, 0 50%);
+  }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 90px;
+    background: var(--cream);
+  }
+
+  .logo-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 50px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    line-height: 1.0;
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--warm);
+  }
+
+  .hero-sub {
+    margin-top: 32px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #a8b09a;
+    max-width: 320px;
+  }
+
+  .hero-cta {
+    margin-top: 48px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--warm);
+    color: var(--deep);
+    padding: 16px 32px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    width: fit-content;
+  }
+
+  .hero-cta:hover { background: var(--cream); }
+
+  .hero-right-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 30px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 10px;
+  }
+
+  .stat {
+    background: white;
+    padding: 28px 24px;
+    position: relative;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+
+  .stat:nth-child(2) { background: var(--sage); }
+  .stat:nth-child(2) .stat-num,
+  .stat:nth-child(2) .stat-label { color: white; }
+
+  /* INTRO BAND */
+  .band {
+    background: var(--ink);
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    overflow: hidden;
+  }
+
+  .band-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--blush);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .band-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .band-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #9a9a8a;
+    max-width: 600px;
+  }
+
+  /* SECTION HEADER */
+  .section {
+    padding: 100px 60px;
+  }
+
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--ink);
+    max-width: 600px;
+  }
+
+  .section-title em { font-style: italic; color: var(--sage); }
+
+  /* INDIVIDUAL PACKAGES */
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .package {
+    background: white;
+    padding: 48px 36px;
+    position: relative;
+    transition: transform 0.3s ease;
+    cursor: default;
+  }
+
+  .package:hover { transform: translateY(-6px); }
+
+  .package.featured {
+    background: var(--deep);
+    color: var(--cream);
+  }
+
+  .package-badge {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: var(--warm);
+    color: var(--deep);
+    padding: 5px 12px;
+    display: inline-block;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .package-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  .package.featured .package-name { color: var(--cream); }
+
+  .package-tagline {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+
+  .package.featured .package-tagline { color: #a8b09a; }
+
+  .package-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .package.featured .package-price { color: var(--warm); }
+
+  .package-period {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    margin-top: 4px;
+  }
+
+  .package.featured .package-period { color: #a8b09a; }
+
+  .divider { height: 1px; background: #ebebeb; margin: 24px 0; }
+  .package.featured .divider { background: #3d4e3b; }
+
+  .package-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .package-features li {
+    font-size: 13px;
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #555;
+  }
+
+  .package.featured .package-features li { color: #c8d0c0; }
+
+  .package-features li::before {
+    content: '→';
+    color: var(--sage);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .package.featured .package-features li::before { color: var(--warm); }
+
+  .pkg-btn {
+    display: block;
+    margin-top: 40px;
+    padding: 14px 24px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .pkg-btn:hover { background: var(--ink); color: var(--cream); }
+
+  .package.featured .pkg-btn {
+    border-color: var(--warm);
+    color: var(--warm);
+    background: transparent;
+  }
+
+  .package.featured .pkg-btn:hover {
+    background: var(--warm);
+    color: var(--deep);
+  }
+
+  /* WHAT'S INCLUDED */
+  .topics-section {
+    background: var(--blush);
+    padding: 100px 60px;
+  }
+
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .topic {
+    background: white;
+    padding: 36px 28px;
+  }
+
+  .topic-icon {
+    font-size: 28px;
+    margin-bottom: 18px;
+    display: block;
+  }
+
+  .topic-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .topic-desc {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* CORPORATE */
+  .corporate-section {
+    padding: 100px 60px;
+    background: var(--ink);
+  }
+
+  .corporate-section .section-eyebrow { color: var(--warm); }
+  .corporate-section .section-title { color: var(--cream); }
+  .corporate-section .section-title em { color: var(--warm); }
+
+  .corporate-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .corp-card {
+    background: #252b23;
+    padding: 52px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .corp-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--warm);
+  }
+
+  .corp-card-type {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 20px;
+  }
+
+  .corp-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: var(--cream);
+    font-weight: 400;
+    margin-bottom: 16px;
+  }
+
+  .corp-card-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #9a9a8a;
+    margin-bottom: 36px;
+  }
+
+  .corp-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+
+  .corp-features li {
+    font-size: 13px;
+    color: #c8d0c0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .corp-features li::before {
+    content: '◆';
+    font-size: 7px;
+    color: var(--warm);
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  .corp-price-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .corp-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--warm);
+  }
+
+  .corp-btn {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 14px 32px;
+    border: 1.5px solid var(--warm);
+    color: var(--warm);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .corp-btn:hover { background: var(--warm); color: var(--deep); }
+
+  /* BUNDLES */
+  .bundles-section {
+    background: var(--sage);
+    padding: 80px 60px;
+  }
+
+  .bundles-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .bundle {
+    background: rgba(255,255,255,0.12);
+    padding: 36px 28px;
+    border-top: 2px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(4px);
+  }
+
+  .bundle-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: white;
+    margin-bottom: 12px;
+  }
+
+  .bundle-desc {
+    font-size: 12px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 20px;
+  }
+
+  .bundle-includes {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--warm);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* PROCESS */
+  .process-section {
+    padding: 100px 60px;
+    background: white;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 60px;
+    border: 1px solid #ebebeb;
+  }
+
+  .step {
+    padding: 40px 32px;
+    border-right: 1px solid #ebebeb;
+  }
+
+  .step:last-child { border-right: none; }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    color: #ebebeb;
+    line-height: 1;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* FOOTER CTA */
+  .footer-cta {
+    background: var(--deep);
+    padding: 100px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+  }
+
+  .footer-cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: var(--cream);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .footer-cta-title em { font-style: italic; color: var(--warm); }
+
+  .footer-cta-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .footer-cta-desc {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #a8b09a;
+    margin-bottom: 8px;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .cta-primary {
+    padding: 16px 36px;
+    background: var(--warm);
+    color: var(--deep);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .cta-primary:hover { opacity: 0.85; }
+
+  .cta-secondary {
+    padding: 16px 36px;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    color: var(--cream);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .cta-secondary:hover { border-color: var(--cream); }
+
+  .footer-bottom {
+    background: #111410;
+    padding: 28px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--cream);
+    letter-spacing: 2px;
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: #5a5a4a;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * {
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .logo-tag { animation-delay: 0.1s; }
+  .hero-title { animation-delay: 0.25s; }
+  .hero-sub { animation-delay: 0.4s; }
+  .hero-cta { animation-delay: 0.55s; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left::after { display: none; }
+    .hero-right { padding: 60px; }
+    .packages-grid, .topics-grid, .corporate-grid,
+    .bundles-row, .process-steps, .footer-cta {
+      grid-template-columns: 1fr;
+    }
+    .step { border-right: none; border-bottom: 1px solid #ebebeb; }
+    .band { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .band-text { white-space: normal; }
+    .section, .corporate-section, .topics-section,
+    .bundles-section, .process-section, .footer-cta { padding: 60px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="logo-tag">Health Coaching for Lawyers</div>
+    <h1 class="hero-title">Perform<br><em>without</em><br>burning<br>out.</h1>
+    <p class="hero-sub">Created by ex-lawyers, for lawyers. Tailored health and wellbeing programmes designed specifically for legal professionals — because the law demands your best, and so does your body.</p>
+    <a href="#packages" class="hero-cta">View Programmes →</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-label">The reality of legal careers</div>
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-num">73%</div>
+        <div class="stat-label">of lawyers report chronic stress affecting their health</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2×</div>
+        <div class="stat-label">higher burnout rate vs. other professions</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">61%</div>
+        <div class="stat-label">experience anxiety or sleep disorders</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">40%</div>
+        <div class="stat-label">report alcohol use as a coping mechanism</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BAND -->
+<div class="band">
+  <div class="band-text">"High performance begins with sustainable health."</div>
+  <div class="band-divider"></div>
+  <div class="band-desc">Founded by ex-lawyers who lived it first-hand, our programmes bridge evidence-based health science with the specific pressures of legal practice — long hours, high stakes, client demands, and the relentless pursuit of excellence. This is not generic wellness. This is coaching built by lawyers, for lawyers.</div>
+</div>
+
+<!-- INDIVIDUAL PACKAGES -->
+<section class="section" id="packages">
+  <div class="section-eyebrow">For Individuals</div>
+  <h2 class="section-title">Your personal<br><em>health blueprint.</em></h2>
+  <div class="packages-grid">
+
+    <div class="package">
+      <div class="package-name">Foundation</div>
+      <div class="package-tagline">Build the baseline</div>
+      <div class="package-price">€450</div>
+      <div class="package-period">single month · 2 sessions</div>
+      <div class="divider"></div>
+      <ul class="package-features">
+        <li>Initial 90-min deep-dive health assessment</li>
+        <li>1 x 60-min 1:1 coaching session</li>
+        <li>Personalised energy management plan</li>
+        <li>Sleep optimisation protocol</li>
+        <li>Nutrition guidance for sustained focus</li>
+        <li>WhatsApp support between sessions</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Enquire Now</a>
+    </div>
+
+    <div class="package featured">
+      <div class="package-badge">Most Popular</div>
+      <div class="package-name">Momentum</div>
+      <div class="package-tagline">Transform your performance</div>
+      <div class="package-price">€1,150</div>
+      <div class="package-period">3-month programme · 6 sessions</div>
+      <div class="divider"></div>
+      <ul class="package-features">
+        <li>Comprehensive health & lifestyle audit</li>
+        <li>Weekly 60-min 1:1 coaching sessions</li>
+        <li>Stress resilience & nervous system toolkit</li>
+        <li>Movement & recovery programming</li>
+        <li>Nutrition & gut health deep dive</li>
+        <li>Mental clarity & focus protocols</li>
+        <li>Unlimited WhatsApp & email support</li>
+        <li>Monthly progress tracking & reports</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Enquire Now</a>
+    </div>
+
+    <div class="package">
+      <div class="package-name">Pinnacle</div>
+      <div class="package-tagline">Peak sustained performance</div>
+      <div class="package-price">€2,050</div>
+      <div class="package-period">6-month premium · 12 sessions</div>
+      <div class="divider"></div>
+      <ul class="package-features">
+        <li>Full biometric & lifestyle baseline report</li>
+        <li>Bi-weekly deep coaching sessions</li>
+        <li>Hormonal health & burnout prevention</li>
+        <li>Executive stress mastery programme</li>
+        <li>Advanced sleep & recovery science</li>
+        <li>Habit architecture for long-term change</li>
+        <li>Priority 24/7 messaging access</li>
+        <li>Quarterly in-person intensive (optional)</li>
+        <li>Career transition health support</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Enquire Now</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- TOPICS COVERED -->
+<section class="topics-section">
+  <div class="section-eyebrow">What We Cover</div>
+  <h2 class="section-title">Every pillar of<br><em>lawyer wellbeing.</em></h2>
+  <div class="topics-grid">
+    <div class="topic">
+      <span class="topic-icon">🧠</span>
+      <div class="topic-name">Mental Resilience</div>
+      <div class="topic-desc">Stress regulation, cognitive load management, and building psychological flexibility under professional pressure.</div>
+    </div>
+    <div class="topic">
+      <span class="topic-icon">💤</span>
+      <div class="topic-name">Sleep & Recovery</div>
+      <div class="topic-desc">Evidence-based sleep science adapted for lawyers who routinely work late, travel, and cross time zones.</div>
+    </div>
+    <div class="topic">
+      <span class="topic-icon">🥗</span>
+      <div class="topic-name">Nutrition & Energy</div>
+      <div class="topic-desc">Fuelling cognitive performance — smart eating strategies that work around client dinners, deadlines, and desk lunches.</div>
+    </div>
+    <div class="topic">
+      <span class="topic-icon">🏃</span>
+      <div class="topic-name">Movement & Body</div>
+      <div class="topic-desc">Sustainable exercise approaches for time-poor professionals, plus postural and musculoskeletal care for desk workers.</div>
+    </div>
+    <div class="topic">
+      <span class="topic-icon">🫁</span>
+      <div class="topic-name">Stress & Burnout</div>
+      <div class="topic-desc">Identifying early warning signs and building a personalised prevention toolkit before crisis hits.</div>
+    </div>
+    <div class="topic">
+      <span class="topic-icon">🍷</span>
+      <div class="topic-name">Alcohol & Stimulants</div>
+      <div class="topic-desc">Non-judgmental coaching on the legal profession's drinking culture and building healthier coping strategies.</div>
+    </div>
+    <div class="topic">
+      <span class="topic-icon">⚖️</span>
+      <div class="topic-name">Work-Life Harmony</div>
+      <div class="topic-desc">Redefining boundaries, creating recovery rituals, and protecting personal time without sacrificing professional ambition.</div>
+    </div>
+    <div class="topic">
+      <span class="topic-icon">🎯</span>
+      <div class="topic-name">Focus & Performance</div>
+      <div class="topic-desc">Attention management, decision fatigue, and peak performance protocols for high-stakes moments.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CORPORATE -->
+<section class="corporate-section" id="corporate">
+  <div class="section-eyebrow">For Law Firms & Legal Teams</div>
+  <h2 class="section-title">Invest in your<br><em>most valuable asset.</em></h2>
+  <div class="corporate-grid">
+
+    <div class="corp-card">
+      <div class="corp-card-type">Keynote Talk</div>
+      <div class="corp-card-title">The High-Performance Lawyer</div>
+      <div class="corp-card-desc">A compelling 60–90 minute keynote on the science of sustainable performance in law. Perfect for firm away-days, partner retreats, trainee programmes, or wellbeing awareness events.</div>
+      <ul class="corp-features">
+        <li>60 or 90-minute keynote format</li>
+        <li>Unlimited audience size</li>
+        <li>Customised to your firm's culture & context</li>
+        <li>Covers burnout, stress, sleep & nutrition</li>
+        <li>Live Q&A included</li>
+        <li>Digital slide deck sent to all attendees</li>
+        <li>Optional: virtual delivery available</li>
+      </ul>
+      <div class="corp-price-label">Starting from</div>
+      <div class="corp-price">€1,050</div>
+      <a href="#contact" class="corp-btn">Book a Talk</a>
+    </div>
+
+    <div class="corp-card">
+      <div class="corp-card-type">Corporate Programme</div>
+      <div class="corp-card-title">Firm Wellbeing Retainer</div>
+      <div class="corp-card-desc">A sustained, embedded wellbeing partnership for your firm. We become an extension of your HR and wellbeing team — delivering ongoing workshops, 1:1 support, and strategic health culture initiatives.</div>
+      <ul class="corp-features">
+        <li>Monthly group workshop or talk</li>
+        <li>Dedicated 1:1 coaching hours for nominated staff</li>
+        <li>Wellbeing strategy consultation</li>
+        <li>Manager training: spotting & preventing burnout</li>
+        <li>Anonymous team health pulse surveys</li>
+        <li>Quarterly wellbeing report for leadership</li>
+        <li>Bespoke content for internal comms</li>
+      </ul>
+      <div class="corp-price-label">Bespoke pricing from</div>
+      <div class="corp-price">€2,800 / mo</div>
+      <a href="#contact" class="corp-btn">Let's Talk</a>
+    </div>
+
+    <div class="corp-card">
+      <div class="corp-card-type">Specialist Series</div>
+      <div class="corp-card-title">Focused Deep-Dives</div>
+      <div class="corp-card-desc">Standalone expert sessions on specific high-priority topics for your team. Ideal for adding depth to your existing wellbeing calendar or addressing a specific challenge across the firm.</div>
+      <ul class="corp-features">
+        <li>Sleep & Fatigue Management (2hrs)</li>
+        <li>Stress Resilience for Solicitors (2hrs)</li>
+        <li>Healthy High-Performance Nutrition (2hrs)</li>
+        <li>Alcohol & Legal Culture: A frank conversation (2hrs)</li>
+        <li>Women in Law: Hormonal Health & Career (2hrs)</li>
+        <li>Anxiety & Mental Health First Aid (3hrs)</li>
+        <li>Can be combined into full-day series</li>
+      </ul>
+      <div class="corp-price-label">Each session from</div>
+      <div class="corp-price">€750</div>
+      <a href="#contact" class="corp-btn">See Full Menu</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- BUNDLES -->
+<section class="bundles-section">
+  <div class="section-eyebrow" style="color: rgba(255,255,255,0.6);">Smart Combinations</div>
+  <h2 class="section-title" style="color: white; max-width: 500px;">Bundle &amp; save<br><em style="color: var(--warm);">up to 20%.</em></h2>
+  <div class="bundles-row">
+    <div class="bundle">
+      <div class="bundle-name">Firm + Individual</div>
+      <div class="bundle-desc">Book a group workshop for your team and unlock discounted 1:1 coaching rates for up to 5 individual staff members.</div>
+      <div class="bundle-includes">Workshop + 5 × Momentum packages · Save 15%</div>
+    </div>
+    <div class="bundle">
+      <div class="bundle-name">Talk + Deep-Dive</div>
+      <div class="bundle-desc">Combine a keynote talk with a follow-up specialist session for deeper, lasting impact with your team.</div>
+      <div class="bundle-includes">Keynote + Specialist Session · Save 20%</div>
+    </div>
+    <div class="bundle">
+      <div class="bundle-name">Annual Partnership</div>
+      <div class="bundle-desc">Commit to a full year of embedded wellbeing support and receive a bespoke programme with maximised firm-wide impact.</div>
+      <div class="bundle-includes">12-month retainer · Bespoke pricing + priority access</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="section-eyebrow">How It Works</div>
+  <h2 class="section-title">Simple to start,<br><em>powerful in practice.</em></h2>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Discovery Call</div>
+      <div class="step-desc">A free 30-minute consultation to understand your specific needs, challenges, and goals — no commitment required.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Tailored Proposal</div>
+      <div class="step-desc">We design a bespoke programme recommendation aligned to your situation, firm culture, and timeline.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Onboarding</div>
+      <div class="step-desc">A thorough health assessment and goal-setting session ensures we start from the right foundation.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Ongoing Support</div>
+      <div class="step-desc">Regular coaching, accountability check-ins, and continuous refinement as your needs and circumstances evolve.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta" id="contact">
+  <div>
+    <div class="section-eyebrow" style="color: var(--warm);">Ready to begin?</div>
+    <div class="footer-cta-title">Your career is<br>long. Make sure<br>your <em>health</em> is too.</div>
+  </div>
+  <div class="footer-cta-right">
+    <div class="footer-cta-desc">Whether you're an individual lawyer seeking better health, or a firm committed to genuine wellbeing — we'd love to talk. Book a free 30-minute discovery call to explore what's possible.</div>
+    <div class="cta-buttons">
+      <a href="#" class="cta-primary">Book Free Discovery Call</a>
+      <a href="#" class="cta-secondary">Download Brochure</a>
+    </div>
+  </div>
+</section>
+
+<div class="footer-bottom">
+  <div class="footer-logo">Health Coaching for Lawyers</div>
+  <div class="footer-social"><a href="https://instagram.com/health_coaching_for_lawyers" target="_blank" rel="noopener">@health_coaching_for_lawyers</a></div>
+  <div class="footer-note">Health Coaching for Legal Professionals · All prices in EUR, exclude VAT</div>
+</div>
+
+<!-- GDPR FOOTER -->
+<div class="gdpr-footer">
+  <div class="gdpr-inner">
+    <div class="gdpr-col">
+      <div class="gdpr-heading">Privacy & Data</div>
+      <p>We are committed to protecting your personal data in accordance with the EU General Data Protection Regulation (GDPR — Regulation 2016/679). Personal data submitted via this website is processed solely on the lawful basis of legitimate interest or your explicit consent, and is used only to respond to your enquiry. Your data is never sold or shared with third parties without your consent.</p>
+      <p style="margin-top:8px;">Under the GDPR you have the right to: access your data (Art. 15), rectify inaccurate data (Art. 16), erasure / "right to be forgotten" (Art. 17), restrict processing (Art. 18), data portability (Art. 20), and to object to processing (Art. 21). To exercise any of these rights, contact us at: <a href="mailto:Healthcoachingforlawyers@gmail.com">Healthcoachingforlawyers@gmail.com</a></p>
+      <p style="margin-top:8px;">You also have the right to lodge a complaint with your national supervisory authority (e.g. your country's Data Protection Authority).</p>
+    </div>
+    <div class="gdpr-col">
+      <div class="gdpr-heading">Cookies & Consent</div>
+      <p>Under EU ePrivacy Directive and GDPR, we are required to obtain your prior consent before placing non-essential cookies. This website uses only strictly necessary cookies required for basic functionality. No tracking, profiling, advertising, or analytics cookies are used without your explicit, freely given, and informed consent.</p>
+      <p style="margin-top:8px;">You may withdraw your consent at any time by clearing your browser cookies or adjusting your browser settings. Withdrawing consent does not affect the lawfulness of processing based on consent before withdrawal.</p>
+    </div>
+    <div class="gdpr-col">
+      <div class="gdpr-heading">Legal</div>
+      <p>Health Coaching for Lawyers is not a medical practice. Coaching services do not constitute medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional for medical concerns.</p>
+      <p style="margin-top:8px;">Data is retained only for as long as necessary to fulfil the purposes for which it was collected, or as required by applicable law. We do not transfer personal data outside the European Economic Area (EEA) without appropriate safeguards in place.</p>
+      <p style="margin-top:8px;"><a href="#">Privacy Policy</a> · <a href="#">Cookie Policy</a> · <a href="#">Terms & Conditions</a></p>
+    </div>
+  </div>
+  <div class="gdpr-base">© 2026 Health Coaching for Lawyers. All rights reserved.</div>
+</div>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner">
+  <div class="cookie-text">
+    🍪 We use only strictly necessary cookies for this website to function. Under EU GDPR we require your consent before placing any non-essential cookies. We currently use none. <a href="#">Learn more</a>
+  </div>
+  <div class="cookie-actions">
+    <button class="cookie-accept" onclick="document.getElementById('cookieBanner').style.display='none'">Accept & Close</button>
+    <button class="cookie-decline" onclick="document.getElementById('cookieBanner').style.display='none'">Essential only</button>
+  </div>
+</div>
+
+<style>
+  .footer-social a {
+    font-size: 13px;
+    color: var(--warm);
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .footer-social a:hover { text-decoration: underline; }
+
+  .gdpr-footer {
+    background: #0d0f0c;
+    padding: 60px 60px 32px;
+    border-top: 1px solid #2a2a1a;
+  }
+  .gdpr-inner {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    margin-bottom: 40px;
+  }
+  .gdpr-heading {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .gdpr-col p, .gdpr-col a {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #5a5a4a;
+  }
+  .gdpr-col a { color: #7a7a6a; text-decoration: none; }
+  .gdpr-col a:hover { color: var(--warm); }
+  .gdpr-base {
+    font-size: 11px;
+    color: #3a3a2a;
+    border-top: 1px solid #1e1e12;
+    padding-top: 24px;
+    text-align: center;
+  }
+
+  .cookie-banner {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--deep);
+    border-top: 2px solid var(--warm);
+    padding: 18px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    z-index: 1000;
+    box-shadow: 0 -4px 30px rgba(0,0,0,0.3);
+  }
+  .cookie-text {
+    font-size: 13px;
+    color: #c8d0c0;
+    line-height: 1.5;
+  }
+  .cookie-text a { color: var(--warm); text-decoration: none; }
+  .cookie-actions { display: flex; gap: 12px; flex-shrink: 0; }
+  .cookie-accept {
+    padding: 10px 24px;
+    background: var(--warm);
+    color: var(--deep);
+    border: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.2s;
+  }
+  .cookie-accept:hover { opacity: 0.85; }
+  .cookie-decline {
+    padding: 10px 24px;
+    background: transparent;
+    color: #9a9a8a;
+    border: 1px solid #3a4a38;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .cookie-decline:hover { border-color: #9a9a8a; color: var(--cream); }
+
+  @media (max-width: 900px) {
+    .gdpr-inner { grid-template-columns: 1fr; gap: 28px; }
+    .gdpr-footer { padding: 40px 30px 24px; }
+    .cookie-banner { padding: 16px 20px; flex-direction: column; align-items: flex-start; }
+    .footer-bottom { flex-direction: column; gap: 8px; align-items: flex-start; }
+  }
+</style>
+
+</body>
+</html>
